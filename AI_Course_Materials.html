@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيقات الذكاء الاصطناعي - مواد الدورة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a5276;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #2874a6;
+            border-bottom: 2px solid #85c1e9;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #2e86c1;
+            margin-top: 30px;
+        }
+        h4 {
+            color: #5dade2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            direction: ltr;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .diagram {
+            background-color: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            white-space: pre;
+            font-size: 12px;
+        }
+        ul, ol {
+            padding-right: 30px;
+        }
+        .week-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            text-align: center;
+        }
+        .key-terms {
+            background-color: #e8f8f5;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #1abc9c;
+        }
+        .review-questions {
+            background-color: #fef9e7;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #f1c40f;
+        }
+        .toc {
+            background-color: #eaf2f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .toc h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+        .toc ol {
+            columns: 2;
+        }
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .week-header {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 تطبيقات الذكاء الاصطناعي<br>Applications of Artificial Intelligence</h1>
+        <p style="text-align: center; font-size: 1.2em; color: #666;">مواد الدورة الدراسية - 16 أسبوع<br>Course Materials - 16 Weeks</p>
+        
+        <div class="toc">
+            <h2>📚 فهرس المحتويات | Table of Contents</h2>
+            <ol>
+                <li>Week 1: Introduction to Networking | مقدمة في الشبكات</li>
+                <li>Week 2: Types of Networks | أنواع الشبكات</li>
+                <li>Week 3: Network Threats and Security | تهديدات الشبكات والأمان</li>
+                <li>Week 4: E-Commerce and Electronic Banking | التجارة الإلكترونية</li>
+                <li>Week 5: ATM and Mobile Banking | الصراف الآلي والخدمات المصرفية</li>
+                <li>Week 6: Computer Troubleshooting | استكشاف أخطاء الحاسوب</li>
+                <li>Week 7: Mid-Term Exam | الامتحان النصفي</li>
+                <li>Week 8: Introduction to AI | مقدمة في الذكاء الاصطناعي</li>
+                <li>Week 9: AI Techniques | تقنيات الذكاء الاصطناعي</li>
+                <li>Week 10: AI in Daily Life | الذكاء الاصطناعي في الحياة اليومية</li>
+                <li>Week 11: AI Applications | تطبيقات الذكاء الاصطناعي</li>
+                <li>Week 12: AI and Society | الذكاء الاصطناعي والمجتمع</li>
+                <li>Week 13: Ethical Challenges | التحديات الأخلاقية</li>
+                <li>Week 14: Future Trends | الاتجاهات المستقبلية</li>
+                <li>Week 15-16: Final Exam | الامتحان النهائي</li>
+            </ol>
+        </div>
+
+        <!-- WEEK 1 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 1 | الأسبوع الأول</h2>
+            <p style="margin: 5px 0;">Introduction to Networking | مقدمة في الشبكات</p>
+        </div>
+        
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Define what a computer network is | تعريف شبكة الحاسوب</li>
+            <li>Understand the importance of networks | فهم أهمية الشبكات</li>
+            <li>Identify basic network components | تحديد مكونات الشبكة الأساسية</li>
+            <li>Explain the CIA triad in security | شرح مثلث CIA في الأمان</li>
+        </ul>
+
+        <h3>1. What is a Computer Network? | ما هي شبكة الحاسوب؟</h3>
+        <p>A <strong>computer network</strong> is a collection of interconnected devices that can communicate and share resources with each other.</p>
+        <p><strong>شبكة الحاسوب</strong> هي مجموعة من الأجهزة المترابطة التي يمكنها التواصل ومشاركة الموارد مع بعضها البعض.</p>
+
+        <h4>Why Do We Need Networks? | لماذا نحتاج الشبكات؟</h4>
+        <table>
+            <tr>
+                <th>Purpose | الغرض</th>
+                <th>Example | مثال</th>
+            </tr>
+            <tr>
+                <td>Resource Sharing | مشاركة الموارد</td>
+                <td>Printers, Files, Internet | طابعات، ملفات، إنترنت</td>
+            </tr>
+            <tr>
+                <td>Communication | التواصل</td>
+                <td>Email, Video calls | البريد الإلكتروني، مكالمات الفيديو</td>
+            </tr>
+            <tr>
+                <td>Data Storage | تخزين البيانات</td>
+                <td>Cloud storage, Backup servers | التخزين السحابي</td>
+            </tr>
+            <tr>
+                <td>Cost Efficiency | توفير التكلفة</td>
+                <td>Shared software licenses | تراخيص البرامج المشتركة</td>
+            </tr>
+        </table>
+
+        <h3>2. Basic Network Components | مكونات الشبكة الأساسية</h3>
+        <table>
+            <tr>
+                <th>Component | المكون</th>
+                <th>English</th>
+                <th>Arabic | العربية</th>
+            </tr>
+            <tr>
+                <td>Router</td>
+                <td>Connects different networks</td>
+                <td>يربط شبكات مختلفة</td>
+            </tr>
+            <tr>
+                <td>Switch</td>
+                <td>Connects devices in same network</td>
+                <td>يربط أجهزة في نفس الشبكة</td>
+            </tr>
+            <tr>
+                <td>Modem</td>
+                <td>Connects to ISP</td>
+                <td>يتصل بمزود الخدمة</td>
+            </tr>
+            <tr>
+                <td>NIC</td>
+                <td>Network Interface Card</td>
+                <td>بطاقة واجهة الشبكة</td>
+            </tr>
+            <tr>
+                <td>Cables</td>
+                <td>Physical connection medium</td>
+                <td>وسيط الاتصال المادي</td>
+            </tr>
+        </table>
+
+        <h3>3. The CIA Triad | مثلث CIA</h3>
+        <p>The three pillars of information security:</p>
+        <table>
+            <tr>
+                <th>Principle | المبدأ</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td><strong>Confidentiality</strong> | السرية</td>
+                <td>Only authorized users can access data | المستخدمون المصرح لهم فقط يمكنهم الوصول</td>
+            </tr>
+            <tr>
+                <td><strong>Integrity</strong> | التكامل</td>
+                <td>Data remains accurate and unaltered | البيانات تبقى دقيقة وغير معدلة</td>
+            </tr>
+            <tr>
+                <td><strong>Availability</strong> | التوفر</td>
+                <td>Data is accessible when needed | البيانات متاحة عند الحاجة</td>
+            </tr>
+        </table>
+
+        <div class="review-questions">
+            <h4>📖 Review Questions | أسئلة المراجعة</h4>
+            <ol>
+                <li>What is a computer network? | ما هي شبكة الحاسوب؟</li>
+                <li>List four reasons why networks are important | اذكر أربعة أسباب لأهمية الشبكات</li>
+                <li>What are the three components of the CIA triad? | ما هي المكونات الثلاثة لمثلث CIA؟</li>
+            </ol>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 2 | الأسبوع الثاني</h2>
+            <p style="margin: 5px 0;">Types of Networks | أنواع الشبكات</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Classify networks by geographic scope | تصنيف الشبكات حسب النطاق الجغرافي</li>
+            <li>Distinguish between LAN, WAN, MAN, PAN | التمييز بين أنواع الشبكات</li>
+            <li>Understand IP addressing basics | فهم أساسيات عنونة IP</li>
+        </ul>
+
+        <h3>1. Network Types by Size | أنواع الشبكات حسب الحجم</h3>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>Full Name</th>
+                <th>Range | النطاق</th>
+                <th>Example | مثال</th>
+            </tr>
+            <tr>
+                <td><strong>PAN</strong></td>
+                <td>Personal Area Network</td>
+                <td>~10 meters</td>
+                <td>Bluetooth headphones</td>
+            </tr>
+            <tr>
+                <td><strong>LAN</strong></td>
+                <td>Local Area Network</td>
+                <td>Building/Campus</td>
+                <td>Office network</td>
+            </tr>
+            <tr>
+                <td><strong>MAN</strong></td>
+                <td>Metropolitan Area Network</td>
+                <td>City</td>
+                <td>City-wide WiFi</td>
+            </tr>
+            <tr>
+                <td><strong>WAN</strong></td>
+                <td>Wide Area Network</td>
+                <td>Countries/Global</td>
+                <td>The Internet</td>
+            </tr>
+        </table>
+
+        <h3>2. IP Addressing | عنونة IP</h3>
+        <p>An IP address is a unique identifier for a device on a network.</p>
+        <table>
+            <tr>
+                <th>Version</th>
+                <th>Format</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>IPv4</td>
+                <td>Four octets (0-255)</td>
+                <td>192.168.1.1</td>
+            </tr>
+            <tr>
+                <td>IPv6</td>
+                <td>Eight groups of hexadecimal</td>
+                <td>2001:0db8:85a3::8a2e:0370:7334</td>
+            </tr>
+        </table>
+
+        <h4>Public vs Private IP | عام vs خاص</h4>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>Description | الوصف</th>
+                <th>Ranges | النطاقات</th>
+            </tr>
+            <tr>
+                <td><strong>Public</strong></td>
+                <td>Unique on internet</td>
+                <td>Assigned by ISP</td>
+            </tr>
+            <tr>
+                <td><strong>Private</strong></td>
+                <td>Used in local networks</td>
+                <td>10.x.x.x, 172.16-31.x.x, 192.168.x.x</td>
+            </tr>
+        </table>
+
+        <div class="review-questions">
+            <h4>📖 Review Questions | أسئلة المراجعة</h4>
+            <ol>
+                <li>What is the difference between LAN and WAN? | ما الفرق بين LAN و WAN؟</li>
+                <li>What is an IP address? | ما هو عنوان IP؟</li>
+                <li>Give an example of a PAN device | أعط مثالاً على جهاز PAN</li>
+            </ol>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 3 | الأسبوع الثالث</h2>
+            <p style="margin: 5px 0;">Network Threats and Security | تهديدات الشبكات وإجراءات الأمان</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Identify common network threats | تحديد تهديدات الشبكات الشائعة</li>
+            <li>Understand security measures | فهم إجراءات الأمان</li>
+            <li>Recognize social engineering attacks | التعرف على هجمات الهندسة الاجتماعية</li>
+        </ul>
+
+        <h3>1. Types of Malware | أنواع البرمجيات الخبيثة</h3>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>العربية</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td><strong>Virus</strong></td>
+                <td>فيروس</td>
+                <td>Attaches to programs, requires user action to spread</td>
+            </tr>
+            <tr>
+                <td><strong>Worm</strong></td>
+                <td>دودة</td>
+                <td>Self-replicating without user action</td>
+            </tr>
+            <tr>
+                <td><strong>Trojan</strong></td>
+                <td>حصان طروادة</td>
+                <td>Disguises as legitimate software</td>
+            </tr>
+            <tr>
+                <td><strong>Ransomware</strong></td>
+                <td>برنامج الفدية</td>
+                <td>Encrypts files, demands payment</td>
+            </tr>
+            <tr>
+                <td><strong>Spyware</strong></td>
+                <td>برنامج التجسس</td>
+                <td>Secretly monitors user activity</td>
+            </tr>
+        </table>
+
+        <h3>2. Network Attacks | هجمات الشبكات</h3>
+        <table>
+            <tr>
+                <th>Attack | الهجوم</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td><strong>DoS/DDoS</strong></td>
+                <td>Overwhelms server with traffic | إغراق الخادم بحركة المرور</td>
+            </tr>
+            <tr>
+                <td><strong>MITM</strong></td>
+                <td>Intercepts communication | اعتراض الاتصالات</td>
+            </tr>
+            <tr>
+                <td><strong>Phishing</strong></td>
+                <td>Fake messages to steal data | رسائل مزيفة لسرقة البيانات</td>
+            </tr>
+            <tr>
+                <td><strong>SQL Injection</strong></td>
+                <td>Malicious database queries | استعلامات قاعدة بيانات ضارة</td>
+            </tr>
+        </table>
+
+        <h3>3. Security Measures | إجراءات الأمان</h3>
+        <table>
+            <tr>
+                <th>Measure | الإجراء</th>
+                <th>Function | الوظيفة</th>
+            </tr>
+            <tr>
+                <td><strong>Firewall</strong> | جدار الحماية</td>
+                <td>Filters network traffic</td>
+            </tr>
+            <tr>
+                <td><strong>Encryption</strong> | التشفير</td>
+                <td>Scrambles data for protection</td>
+            </tr>
+            <tr>
+                <td><strong>VPN</strong> | الشبكة الخاصة الافتراضية</td>
+                <td>Creates secure tunnel</td>
+            </tr>
+            <tr>
+                <td><strong>2FA</strong> | المصادقة الثنائية</td>
+                <td>Extra verification step</td>
+            </tr>
+        </table>
+
+        <div class="review-questions">
+            <h4>📖 Review Questions | أسئلة المراجعة</h4>
+            <ol>
+                <li>What is the difference between a virus and a worm? | ما الفرق بين الفيروس والدودة؟</li>
+                <li>Explain how phishing works | اشرح كيف يعمل التصيد الاحتيالي</li>
+                <li>What is the purpose of a firewall? | ما الغرض من جدار الحماية؟</li>
+            </ol>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 4 | الأسبوع الرابع</h2>
+            <p style="margin: 5px 0;">E-Commerce and Electronic Banking | التجارة الإلكترونية والخدمات المصرفية</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Understand e-commerce concepts | فهم مفاهيم التجارة الإلكترونية</li>
+            <li>Identify e-commerce business models | تحديد نماذج أعمال التجارة الإلكترونية</li>
+            <li>Recognize e-banking services | التعرف على الخدمات المصرفية الإلكترونية</li>
+        </ul>
+
+        <h3>1. E-Commerce Business Models | نماذج أعمال التجارة الإلكترونية</h3>
+        <table>
+            <tr>
+                <th>Model | النموذج</th>
+                <th>Description | الوصف</th>
+                <th>Example | مثال</th>
+            </tr>
+            <tr>
+                <td><strong>B2B</strong></td>
+                <td>Business to Business | شركة لشركة</td>
+                <td>Alibaba.com</td>
+            </tr>
+            <tr>
+                <td><strong>B2C</strong></td>
+                <td>Business to Consumer | شركة للمستهلك</td>
+                <td>Amazon, Noon</td>
+            </tr>
+            <tr>
+                <td><strong>C2C</strong></td>
+                <td>Consumer to Consumer | مستهلك لمستهلك</td>
+                <td>eBay, OLX</td>
+            </tr>
+            <tr>
+                <td><strong>C2B</strong></td>
+                <td>Consumer to Business | مستهلك للشركة</td>
+                <td>Freelancer, Fiverr</td>
+            </tr>
+        </table>
+
+        <h3>2. E-Banking Services | خدمات الخدمات المصرفية الإلكترونية</h3>
+        <ul>
+            <li>Account Balance | كشف الرصيد</li>
+            <li>Fund Transfer | تحويل الأموال</li>
+            <li>Bill Payment | دفع الفواتير</li>
+            <li>Card Management | إدارة البطاقات</li>
+            <li>Investment Services | خدمات الاستثمار</li>
+        </ul>
+
+        <h3>3. E-Commerce Security | أمان التجارة الإلكترونية</h3>
+        <table>
+            <tr>
+                <th>Standard | المعيار</th>
+                <th>Purpose | الغرض</th>
+            </tr>
+            <tr>
+                <td><strong>PCI DSS</strong></td>
+                <td>Payment card data security | أمان بيانات بطاقات الدفع</td>
+            </tr>
+            <tr>
+                <td><strong>SSL/TLS</strong></td>
+                <td>Data encryption in transit | تشفير البيانات أثناء النقل</td>
+            </tr>
+            <tr>
+                <td><strong>3D Secure</strong></td>
+                <td>Additional card verification | تحقق إضافي للبطاقة</td>
+            </tr>
+        </table>
+
+        <!-- WEEK 5 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 5 | الأسبوع الخامس</h2>
+            <p style="margin: 5px 0;">ATM, Mobile Banking, and Online Transactions | الصراف الآلي والخدمات المصرفية عبر الجوال</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Understand ATM technology | فهم تقنية الصراف الآلي</li>
+            <li>Explain mobile banking features | شرح ميزات الخدمات المصرفية عبر الجوال</li>
+            <li>Describe online transaction security | وصف أمان المعاملات الإلكترونية</li>
+        </ul>
+
+        <h3>1. ATM Components | مكونات الصراف الآلي</h3>
+        <table>
+            <tr>
+                <th>Component | المكون</th>
+                <th>Function | الوظيفة</th>
+            </tr>
+            <tr>
+                <td>Card Reader | قارئ البطاقة</td>
+                <td>Reads card data</td>
+            </tr>
+            <tr>
+                <td>Keypad | لوحة المفاتيح</td>
+                <td>PIN entry</td>
+            </tr>
+            <tr>
+                <td>Display | الشاشة</td>
+                <td>Shows instructions</td>
+            </tr>
+            <tr>
+                <td>Cash Dispenser | موزع النقود</td>
+                <td>Releases money</td>
+            </tr>
+            <tr>
+                <td>Receipt Printer | طابعة الإيصال</td>
+                <td>Prints transaction receipt</td>
+            </tr>
+        </table>
+
+        <h3>2. Mobile Banking Features | ميزات الخدمات المصرفية عبر الجوال</h3>
+        <ul>
+            <li>Balance Inquiry | الاستعلام عن الرصيد</li>
+            <li>P2P Transfer | تحويل من شخص لشخص</li>
+            <li>QR Payments | الدفع بـ QR</li>
+            <li>Cardless ATM | سحب بدون بطاقة</li>
+            <li>Biometric Login | تسجيل الدخول بالبصمة</li>
+        </ul>
+
+        <h3>3. ATM Safety Tips | نصائح أمان الصراف الآلي</h3>
+        <ul>
+            <li>✅ Cover keypad when entering PIN | غطِّ لوحة المفاتيح عند إدخال PIN</li>
+            <li>✅ Check for suspicious devices | افحص الأجهزة المشبوهة</li>
+            <li>✅ Use ATMs in well-lit areas | استخدم الصرافات في أماكن مضاءة</li>
+            <li>❌ Don't share PIN with anyone | لا تشارك PIN مع أي شخص</li>
+            <li>❌ Don't count money at ATM | لا تعد النقود عند الصراف</li>
+        </ul>
+
+        <!-- WEEK 6 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 6 | الأسبوع السادس</h2>
+            <p style="margin: 5px 0;">Computer Troubleshooting | استكشاف أخطاء الحاسوب</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Apply systematic troubleshooting | تطبيق منهجية استكشاف الأخطاء</li>
+            <li>Solve hardware and software issues | حل مشاكل العتاد والبرمجيات</li>
+            <li>Use diagnostic tools | استخدام أدوات التشخيص</li>
+        </ul>
+
+        <h3>1. 6-Step Troubleshooting Process | عملية استكشاف الأخطاء من 6 خطوات</h3>
+        <ol>
+            <li><strong>Identify the Problem</strong> | تحديد المشكلة</li>
+            <li><strong>Establish a Theory</strong> | وضع نظرية</li>
+            <li><strong>Test the Theory</strong> | اختبار النظرية</li>
+            <li><strong>Establish Plan of Action</strong> | وضع خطة العمل</li>
+            <li><strong>Implement Solution</strong> | تنفيذ الحل</li>
+            <li><strong>Verify & Document</strong> | التحقق والتوثيق</li>
+        </ol>
+
+        <h3>2. Common Issues | المشاكل الشائعة</h3>
+        <table>
+            <tr>
+                <th>Issue | المشكلة</th>
+                <th>Possible Cause | السبب المحتمل</th>
+                <th>Solution | الحل</th>
+            </tr>
+            <tr>
+                <td>No power</td>
+                <td>Dead outlet/PSU</td>
+                <td>Check power source</td>
+            </tr>
+            <tr>
+                <td>Overheating</td>
+                <td>Dust/Failed fans</td>
+                <td>Clean/Replace fans</td>
+            </tr>
+            <tr>
+                <td>Slow performance</td>
+                <td>High RAM/CPU usage</td>
+                <td>Close apps, upgrade</td>
+            </tr>
+            <tr>
+                <td>BSOD</td>
+                <td>Driver/Hardware issue</td>
+                <td>Safe Mode, update drivers</td>
+            </tr>
+            <tr>
+                <td>No internet</td>
+                <td>Cable/Router issue</td>
+                <td>Check connections, restart</td>
+            </tr>
+        </table>
+
+        <h3>3. Useful Commands | أوامر مفيدة</h3>
+        <table>
+            <tr>
+                <th>Command | الأمر</th>
+                <th>Function | الوظيفة</th>
+            </tr>
+            <tr>
+                <td>ipconfig</td>
+                <td>View IP configuration | عرض إعدادات IP</td>
+            </tr>
+            <tr>
+                <td>ping</td>
+                <td>Test connectivity | اختبار الاتصال</td>
+            </tr>
+            <tr>
+                <td>sfc /scannow</td>
+                <td>Fix system files | إصلاح ملفات النظام</td>
+            </tr>
+            <tr>
+                <td>chkdsk</td>
+                <td>Check disk health | فحص صحة القرص</td>
+            </tr>
+        </table>
+
+        <!-- WEEK 7 - EXAM -->
+        <div class="week-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+            <h2 style="color: white; border: none; margin: 0;">📝 Week 7 | الأسبوع السابع</h2>
+            <p style="margin: 5px 0;">Mid-Term Exam | الامتحان النصفي</p>
+        </div>
+
+        <!-- WEEK 8 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 8 | الأسبوع الثامن</h2>
+            <p style="margin: 5px 0;">Introduction to Artificial Intelligence | مقدمة في الذكاء الاصطناعي</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Define Artificial Intelligence | تعريف الذكاء الاصطناعي</li>
+            <li>Trace the history of AI | تتبع تاريخ الذكاء الاصطناعي</li>
+            <li>Distinguish types of AI | التمييز بين أنواع الذكاء الاصطناعي</li>
+        </ul>
+
+        <h3>1. What is AI? | ما هو الذكاء الاصطناعي؟</h3>
+        <p><strong>Artificial Intelligence (AI)</strong> is the simulation of human intelligence processes by computer systems, including learning, reasoning, problem-solving, perception, and language understanding.</p>
+        <p><strong>الذكاء الاصطناعي</strong> هو محاكاة عمليات الذكاء البشري بواسطة أنظمة الحاسوب، بما في ذلك التعلم والاستدلال وحل المشكلات والإدراك وفهم اللغة.</p>
+
+        <h3>2. Types of AI | أنواع الذكاء الاصطناعي</h3>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>Description | الوصف</th>
+                <th>Status | الحالة</th>
+            </tr>
+            <tr>
+                <td><strong>Narrow AI (ANI)</strong></td>
+                <td>Designed for ONE specific task</td>
+                <td>✅ Exists today</td>
+            </tr>
+            <tr>
+                <td><strong>General AI (AGI)</strong></td>
+                <td>Equal to human intelligence</td>
+                <td>⏳ Theoretical</td>
+            </tr>
+            <tr>
+                <td><strong>Super AI (ASI)</strong></td>
+                <td>Surpasses human intelligence</td>
+                <td>🔮 Hypothetical</td>
+            </tr>
+        </table>
+
+        <h3>3. AI History Timeline | الخط الزمني لتاريخ AI</h3>
+        <table>
+            <tr>
+                <th>Year | السنة</th>
+                <th>Event | الحدث</th>
+            </tr>
+            <tr>
+                <td>1950</td>
+                <td>Turing Test proposed by Alan Turing</td>
+            </tr>
+            <tr>
+                <td>1956</td>
+                <td>Term "AI" coined at Dartmouth Conference</td>
+            </tr>
+            <tr>
+                <td>1997</td>
+                <td>Deep Blue beats chess champion</td>
+            </tr>
+            <tr>
+                <td>2011</td>
+                <td>IBM Watson wins Jeopardy!</td>
+            </tr>
+            <tr>
+                <td>2016</td>
+                <td>AlphaGo beats Go world champion</td>
+            </tr>
+            <tr>
+                <td>2022</td>
+                <td>ChatGPT launches</td>
+            </tr>
+        </table>
+
+        <h3>4. Machine Learning Types | أنواع التعلم الآلي</h3>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>Description | الوصف</th>
+                <th>Example | مثال</th>
+            </tr>
+            <tr>
+                <td><strong>Supervised</strong></td>
+                <td>Learning from labeled data</td>
+                <td>Spam detection</td>
+            </tr>
+            <tr>
+                <td><strong>Unsupervised</strong></td>
+                <td>Finding patterns in data</td>
+                <td>Customer segmentation</td>
+            </tr>
+            <tr>
+                <td><strong>Reinforcement</strong></td>
+                <td>Learning through rewards</td>
+                <td>Game playing</td>
+            </tr>
+        </table>
+
+        <!-- WEEK 9 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 9 | الأسبوع التاسع</h2>
+            <p style="margin: 5px 0;">AI Techniques and Approaches | تقنيات ومناهج الذكاء الاصطناعي</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Understand neural networks | فهم الشبكات العصبية</li>
+            <li>Explain deep learning concepts | شرح مفاهيم التعلم العميق</li>
+            <li>Identify AI algorithms | تحديد خوارزميات الذكاء الاصطناعي</li>
+        </ul>
+
+        <h3>1. Neural Networks | الشبكات العصبية</h3>
+        <p>Neural networks are computing systems inspired by biological brain neurons:</p>
+        <ul>
+            <li><strong>Input Layer</strong> | طبقة الإدخال - Receives data</li>
+            <li><strong>Hidden Layers</strong> | الطبقات المخفية - Process data</li>
+            <li><strong>Output Layer</strong> | طبقة الإخراج - Produces result</li>
+        </ul>
+
+        <h3>2. Types of Deep Neural Networks | أنواع الشبكات العميقة</h3>
+        <table>
+            <tr>
+                <th>Type | النوع</th>
+                <th>Use Case | حالة الاستخدام</th>
+            </tr>
+            <tr>
+                <td><strong>CNN</strong> (Convolutional)</td>
+                <td>Image recognition, Object detection</td>
+            </tr>
+            <tr>
+                <td><strong>RNN</strong> (Recurrent)</td>
+                <td>Text, Speech, Time series</td>
+            </tr>
+            <tr>
+                <td><strong>GAN</strong> (Generative)</td>
+                <td>Image generation, Deepfakes</td>
+            </tr>
+            <tr>
+                <td><strong>Transformer</strong></td>
+                <td>GPT, BERT, Translation</td>
+            </tr>
+        </table>
+
+        <h3>3. NLP Pipeline | مسار معالجة اللغة الطبيعية</h3>
+        <ol>
+            <li><strong>Tokenization</strong> | التقسيم إلى رموز</li>
+            <li><strong>Lowercasing</strong> | تحويل لحروف صغيرة</li>
+            <li><strong>Stop Word Removal</strong> | إزالة كلمات التوقف</li>
+            <li><strong>Stemming</strong> | التجذير</li>
+            <li><strong>Vectorization</strong> | التحويل لأرقام</li>
+        </ol>
+
+        <h3>4. Computer Vision Tasks | مهام الرؤية الحاسوبية</h3>
+        <table>
+            <tr>
+                <th>Task | المهمة</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td>Image Classification</td>
+                <td>Labeling entire image</td>
+            </tr>
+            <tr>
+                <td>Object Detection</td>
+                <td>Locating objects with boxes</td>
+            </tr>
+            <tr>
+                <td>Image Segmentation</td>
+                <td>Pixel-level classification</td>
+            </tr>
+            <tr>
+                <td>Facial Recognition</td>
+                <td>Identifying individuals</td>
+            </tr>
+        </table>
+
+        <!-- WEEK 10 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 10 | الأسبوع العاشر</h2>
+            <p style="margin: 5px 0;">AI in Daily Life | الذكاء الاصطناعي في الحياة اليومية</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Identify AI features in smartphones | تحديد ميزات AI في الهواتف</li>
+            <li>Understand virtual assistants | فهم المساعدين الافتراضيين</li>
+            <li>Recognize AI in everyday apps | التعرف على AI في التطبيقات اليومية</li>
+        </ul>
+
+        <h3>1. AI in Smartphones | الذكاء الاصطناعي في الهواتف</h3>
+        <table>
+            <tr>
+                <th>Feature | الميزة</th>
+                <th>AI Function | وظيفة AI</th>
+            </tr>
+            <tr>
+                <td>Camera</td>
+                <td>Scene recognition, Portrait mode, Night mode</td>
+            </tr>
+            <tr>
+                <td>Security</td>
+                <td>Face ID, Fingerprint matching</td>
+            </tr>
+            <tr>
+                <td>Keyboard</td>
+                <td>Predictive text, Autocorrect</td>
+            </tr>
+            <tr>
+                <td>Battery</td>
+                <td>Smart power management</td>
+            </tr>
+        </table>
+
+        <h3>2. Virtual Assistants | المساعدين الافتراضيين</h3>
+        <table>
+            <tr>
+                <th>Assistant | المساعد</th>
+                <th>Company | الشركة</th>
+                <th>Wake Word | كلمة التنبيه</th>
+            </tr>
+            <tr>
+                <td>Siri</td>
+                <td>Apple</td>
+                <td>"Hey Siri"</td>
+            </tr>
+            <tr>
+                <td>Google Assistant</td>
+                <td>Google</td>
+                <td>"OK Google"</td>
+            </tr>
+            <tr>
+                <td>Alexa</td>
+                <td>Amazon</td>
+                <td>"Alexa"</td>
+            </tr>
+            <tr>
+                <td>Cortana</td>
+                <td>Microsoft</td>
+                <td>"Hey Cortana"</td>
+            </tr>
+        </table>
+
+        <h3>3. AI in Entertainment | الذكاء الاصطناعي في الترفيه</h3>
+        <ul>
+            <li><strong>Netflix</strong>: Personalized recommendations, Thumbnail selection</li>
+            <li><strong>Spotify</strong>: Discover Weekly, Daily Mix playlists</li>
+            <li><strong>YouTube</strong>: Video recommendations, Auto-captions</li>
+            <li><strong>TikTok</strong>: "For You" algorithm</li>
+        </ul>
+
+        <!-- WEEK 11 -->
+        <div class="week-header">
+            <h2 style="color: white; border: none; margin: 0;">📅 Week 11 | الأسبوع الحادي عشر</h2>
+            <p style="margin: 5px 0;">AI in Healthcare, Finance, and Transportation | تطبيقات الذكاء الاصطناعي في الصناعات</p>
+        </div>
+
+        <h3>📚 Learning Objectives | أهداف التعلم</h3>
+        <ul>
+            <li>Identify AI in healthcare | تحديد AI في الرعاية الصحية</li>
+            <li>Understand AI in finance | فهم AI في المالية</li>
+            <li>Explain AI in transportation | شرح AI في النقل</li>
+        </ul>
+
+        <h3>1. AI in Healthcare | الذكاء الاصطناعي في الرعاية الصحية</h3>
+        <table>
+            <tr>
+                <th>Application | التطبيق</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td>Medical Imaging</td>
+                <td>X-ray, CT, MRI analysis for disease detection</td>
+            </tr>
+            <tr>
+                <td>Drug Discovery</td>
+                <td>Accelerating new medication development</td>
+            </tr>
+            <tr>
+                <td>Robot Surgery</td>
+                <td>Precision surgical procedures (Da Vinci)</td>
+            </tr>
+            <tr>
+                <td>Virtual Health Assistants</td>
+                <td>Symptom checking, appointment booking</td>
+            </tr>
+        </table>
+
+        <h3>2. AI in Finance | الذكاء الاصطناعي في المالية</h3>
+        <table>
+            <tr>
+                <th>Application | التطبيق</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td>Fraud Detection</td>
+                <td>Real-time transaction monitoring</td>
+            </tr>
+            <tr>
+                <td>Algorithmic Trading</td>
+                <td>Automated stock trading</td>
+            </tr>
+            <tr>
+                <td>Credit Scoring</td>
+                <td>AI-enhanced loan decisions</td>
+            </tr>
+            <tr>
+                <td>Robo-Advisors</td>
+                <td>Automated investment management</td>
+            </tr>
+        </table>
+
+        <h3>3. AI in Transportation | الذكاء الاصطناعي في النقل</h3>
+        <h4>Autonomous Vehicle Levels | مستويات المركبات ذاتية القيادة</h4>
+        <table>
+            <tr>
+                <th>Level</th>
+                <th>Name | الاسم</th>
+                <th>Description | الوصف</th>
+            </tr>
+            <tr>
+                <td>0</td>
+                <td>No Automation</td>
+                <td>Human does everything</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Driver Assistance</td>
+                <td>Cruise control OR lane keeping</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Partial Automation</td>
+                <td>Cruise control AND lane keeping</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Conditional Automation</td>
+                <td>Car drives in certain conditions</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>High Automation</td>
+                <td>Autonomous in specific areas</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Full Automation</td>
+                <td>Autonomous everywhere (not yet achieved)</td>
+            </tr>
+        </table>
+
+        <h4>Self-Driving Car Sensors | مستشعرات السيارات ذاتية القيادة</h4>
+        <ul>
+            <li><strong>Cameras</strong>: 360° vision, object recognition</li>
+            <li><strong>Radar</strong>: Distance measurement, works in bad weather</li>
+            <li><strong>LiDAR</strong>: 3D mapping, precise distance</li>
+            <li><strong>Ultrasonic</strong>: Close-range detection, parking</li>
+            <li><strong>GPS + HD Maps</strong>: Precise positioning</li>
+        </ul>
+
+        <!-- REMAINING WEEKS SUMMARY -->
+        <div class="week-header" style="background: linear-gradient(135deg, #9b59b6, #8e44ad);">
+            <h2 style="color: white; border: none; margin: 0;">📅 Weeks 12-14 | الأسابيع 12-14</h2>
+            <p style="margin: 5px 0;">Coming Topics | المواضيع القادمة</p>
+        </div>
+
+        <h3>Week 12: AI and Society | الأسبوع 12: الذكاء الاصطناعي والمجتمع</h3>
+        <ul>
+            <li>Social impacts of AI | التأثيرات الاجتماعية للذكاء الاصطناعي</li>
+            <li>Job displacement and creation | فقدان وخلق الوظائف</li>
+            <li>AI bias and fairness | التحيز في الذكاء الاصطناعي</li>
+        </ul>
+
+        <h3>Week 13: Ethical Challenges | الأسبوع 13: التحديات الأخلاقية</h3>
+        <ul>
+            <li>Privacy and surveillance | الخصوصية والمراقبة</li>
+            <li>Accountability in AI | المسؤولية في الذكاء الاصطناعي</li>
+            <li>AI regulations | تنظيم الذكاء الاصطناعي</li>
+        </ul>
+
+        <h3>Week 14: Future Trends | الأسبوع 14: الاتجاهات المستقبلية</h3>
+        <ul>
+            <li>Emerging AI technologies | تقنيات الذكاء الاصطناعي الناشئة</li>
+            <li>AGI prospects | آفاق الذكاء الاصطناعي العام</li>
+            <li>AI in the next decade | الذكاء الاصطناعي في العقد القادم</li>
+        </ul>
+
+        <div class="week-header" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+            <h2 style="color: white; border: none; margin: 0;">📝 Weeks 15-16 | الأسابيع 15-16</h2>
+            <p style="margin: 5px 0;">Final Exam Preparation & Exam | التحضير والامتحان النهائي</p>
+        </div>
+
+        <hr style="margin: 40px 0;">
+        <p style="text-align: center; color: #666;">
+            <strong>Applications of Artificial Intelligence Course Materials</strong><br>
+            تطبيقات الذكاء الاصطناعي - مواد الدورة<br><br>
+            © 2026 | All Rights Reserved
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# متطلبات نظام التنظيف الذاتي الذكي
+# Self-Cleaning Solar System Requirements
+
+# معالجة البيانات
+pandas>=1.5.0
+numpy>=1.21.0
+
+# تعلم الآلة
+scikit-learn>=1.0.0
+
+# الرسوم البيانية (اختياري)
+matplotlib>=3.5.0
+seaborn>=0.11.0
+
+# عرض التقدم (اختياري)
+tqdm>=4.62.0

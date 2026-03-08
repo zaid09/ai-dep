@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترتيب الطلاب - قسم الذكاء الاصطناعي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2E75B6 0%, #1a4a7a 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 1.3em;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .header h3 {
+            font-size: 1.1em;
+            font-weight: normal;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #2E75B6 0%, #1a4a7a 100%);
+            color: white;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .rank-1 {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%) !important;
+            font-weight: bold;
+        }
+        
+        .rank-2 {
+            background: linear-gradient(135deg, #C0C0C0 0%, #A0A0A0 100%) !important;
+        }
+        
+        .rank-3 {
+            background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%) !important;
+            color: white;
+        }
+        
+        .pass {
+            background-color: #C6EFCE;
+            color: #006100;
+        }
+        
+        .warning {
+            background-color: #FFEB9C;
+            color: #9C5700;
+        }
+        
+        .fail {
+            background-color: #FFC7CE;
+            color: #9C0006;
+        }
+        
+        .student-name {
+            text-align: right;
+            font-weight: 500;
+            padding-right: 15px;
+        }
+        
+        .rank-cell {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .stats-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stats-card h3 {
+            color: #2E75B6;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #2E75B6;
+            padding-bottom: 10px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .stat-value {
+            font-weight: bold;
+            color: #2E75B6;
+        }
+        
+        .subject-stats-table {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .subject-stats-table th {
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        .subject-stats-table td {
+            padding: 10px;
+        }
+        
+        .average-cell {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .grade-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+        
+        .grade-excellent {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+        
+        .grade-verygood {
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+            color: white;
+        }
+        
+        .grade-good {
+            background: linear-gradient(135deg, #03A9F4 0%, #0288D1 100%);
+            color: white;
+        }
+        
+        .grade-average {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+        }
+        
+        .grade-acceptable {
+            background: linear-gradient(135deg, #FFC107 0%, #FFA000 100%);
+            color: #333;
+        }
+        
+        .grade-fail {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+            color: white;
+        }
+        
+        .subject-grade {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .subject-grade .score {
+            font-weight: bold;
+            font-size: 1em;
+        }
+        
+        .subject-grade .grade-text {
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .grade-text.excellent {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .grade-text.verygood {
+            background-color: #2196F3;
+            color: white;
+        }
+        
+        .grade-text.good {
+            background-color: #03A9F4;
+            color: white;
+        }
+        
+        .grade-text.medium {
+            background-color: #FF9800;
+            color: white;
+        }
+        
+        .grade-text.acceptable {
+            background-color: #FFC107;
+            color: #333;
+        }
+        
+        .grade-text.fail {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>جامعة المصطفى</h1>
+            <h2>كلية العلوم / قسم الذكاء الاصطناعي</h2>
+            <h3>ترتيب طلاب المرحلة الأولى - الكورس الأول - العام الدراسي 2025/2026</h3>
+        </div>
+        
+        <div class="content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الترتيب</th>
+                        <th>اسم الطالب</th>
+                        <th>اساسيات البرمجة</th>
+                        <th>رياضيات</th>
+                        <th>الاحصاء والاحتمالات</th>
+                        <th>مبادئ الذكاء الاصطناعي</th>
+                        <th>الديمقراطية وحقوق الانسان</th>
+                        <th>المعامل</th>
+                        <th>المعدل العام</th>
+                        <th>التقدير</th>
+                        <th>نسبة النجاح</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="rank-1">
+                        <td class="rank-cell">1</td>
+                        <td class="student-name">منتظر حميد عذاب ضاحي</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">67</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">75</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">88</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">86</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">76.50</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr class="rank-2">
+                        <td class="rank-cell">2</td>
+                        <td class="student-name">كاظم محمد جاسم منشد</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">82</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">68</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">85</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="average-cell">76.17</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr class="rank-3">
+                        <td class="rank-cell">3</td>
+                        <td class="student-name">نبأ جاسم رحمه شايع</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">67</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">75</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">74</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">79</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">75.83</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">4</td>
+                        <td class="student-name">داليا كريم ليلو منصور</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">62</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">82</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">77</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">72.67</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">5</td>
+                        <td class="student-name">زهراء محمد سريح عبد الحسن</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">61</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">76</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">79</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">84</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">72</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">72.00</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">6</td>
+                        <td class="student-name">زهراء ابراهيم مهدي خضير</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">74</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">85</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">72.67</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">7</td>
+                        <td class="student-name">نورالحسن باسم عبدالرزاق حسين</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">81</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">79</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">73.50</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">8</td>
+                        <td class="student-name">بنين ديار رحيم صفر</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">57</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">81</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">63</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="average-cell">70.33</td>
+                        <td><span class="grade-badge grade-good">جيد</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">9</td>
+                        <td class="student-name">سبأ محمد صبري سلطان</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">55</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">81</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">76</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">90</span><span class="grade-text excellent">امتياز</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">57</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="average-cell">69.83</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">10</td>
+                        <td class="student-name">علي محمد جبار حسين</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">80</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">76</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">58</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="average-cell">68.17</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">11</td>
+                        <td class="student-name">معصومة عبد الحسين جبار عبدالله</td>
+                        <td class="pass"><div class="subject-grade"><span class="score">61</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">78</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">56</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">76</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="average-cell">69.50</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">12</td>
+                        <td class="student-name">حسين علي دوشان كاظم</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">56</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">62</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">72</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">67</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">68</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="average-cell">64.17</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">13</td>
+                        <td class="student-name">علي جمال خلف فعيل</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">53</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">53</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">78</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">58</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="average-cell">64.33</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">14</td>
+                        <td class="student-name">يوسف ميثاق طالب عجيل</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">52</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">74</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">56</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">76</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">64</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="average-cell">64.50</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">15</td>
+                        <td class="student-name">رقيه اثير احمد مطلق</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">50</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">65</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">85</span><span class="grade-text verygood">جيد جداً</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">56</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">61</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="average-cell">63.67</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">16</td>
+                        <td class="student-name">مصطفى محمد مردان حسن</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">55</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">70</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">59</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">58</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">50</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="average-cell">60.83</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">17</td>
+                        <td class="student-name">ضحى حيدر كمال جوده</td>
+                        <td class="warning"><div class="subject-grade"><span class="score">50</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">71</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">62</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">60</span><span class="grade-text medium">متوسط</span></div></td>
+                        <td class="average-cell">60.50</td>
+                        <td><span class="grade-badge grade-average">متوسط</span></td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">18</td>
+                        <td class="student-name">ريتاج هيثم خلف يوسف</td>
+                        <td class="fail"><div class="subject-grade"><span class="score">32</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">73</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">39</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="pass"><div class="subject-grade"><span class="score">75</span><span class="grade-text good">جيد</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">56</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="warning"><div class="subject-grade"><span class="score">50</span><span class="grade-text acceptable">مقبول</span></div></td>
+                        <td class="average-cell warning">54.17</td>
+                        <td><span class="grade-badge grade-acceptable">مقبول</span></td>
+                        <td>66.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="rank-cell">19</td>
+                        <td class="student-name">مصطفى فؤاد فاضل عبد الامير</td>
+                        <td class="fail"><div class="subject-grade"><span class="score">28</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">30</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">0</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">0</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">0</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="fail"><div class="subject-grade"><span class="score">0</span><span class="grade-text fail">راسب</span></div></td>
+                        <td class="average-cell fail">9.67</td>
+                        <td><span class="grade-badge grade-fail">راسب</span></td>
+                        <td>0%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="stats-section">
+                <div class="stats-card">
+                    <h3>📊 الإحصائيات العامة</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">إجمالي عدد الطلاب</span>
+                        <span class="stat-value">19</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">أعلى معدل</span>
+                        <span class="stat-value">76.50</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">أدنى معدل</span>
+                        <span class="stat-value">9.67</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">متوسط المعدلات</span>
+                        <span class="stat-value">65.74</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">عدد الطلاب الناجحين (معدل ≥ 50)</span>
+                        <span class="stat-value">18</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">عدد الطلاب الراسبين</span>
+                        <span class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">نسبة النجاح الكلية</span>
+                        <span class="stat-value" style="color: #006100;">94.7%</span>
+                    </div>
+                </div>
+                
+                <div class="stats-card">
+                    <h3>📚 إحصائيات المواد</h3>
+                    <table class="subject-stats-table">
+                        <thead>
+                            <tr>
+                                <th>المادة</th>
+                                <th>معدل المادة</th>
+                                <th>نسبة النجاح</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>اساسيات البرمجة</td>
+                                <td class="warning">56.16</td>
+                                <td>89.5%</td>
+                            </tr>
+                            <tr>
+                                <td>رياضيات</td>
+                                <td class="pass">72.79</td>
+                                <td>94.7%</td>
+                            </tr>
+                            <tr>
+                                <td>الاحصاء والاحتمالات</td>
+                                <td class="pass">64.11</td>
+                                <td>89.5%</td>
+                            </tr>
+                            <tr>
+                                <td>مبادئ الذكاء الاصطناعي</td>
+                                <td class="pass">73.42</td>
+                                <td>94.7%</td>
+                            </tr>
+                            <tr>
+                                <td>الديمقراطية وحقوق الانسان</td>
+                                <td class="pass">59.05</td>
+                                <td>89.5%</td>
+                            </tr>
+                            <tr>
+                                <td>المعامل</td>
+                                <td class="pass">62.16</td>
+                                <td>94.7%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>تم إنشاء هذا التقرير بتاريخ: 7 مارس 2026</p>
+            <p>جامعة المصطفى - كلية العلوم - قسم الذكاء الاصطناعي</p>
+        </div>
+    </div>
+</body>
+</html>

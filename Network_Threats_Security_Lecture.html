@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Threats and Security Measures - Detailed Lecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-bottom: 4px solid #e94560;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            color: #e94560;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            color: #a8d8ea;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 35px;
+            border-left: 5px solid #e94560;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: #e94560;
+            font-size: 1.9em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h3 {
+            color: #a8d8ea;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(168, 216, 234, 0.3);
+        }
+
+        .section h4 {
+            color: #ffd460;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+
+        .objectives {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            border: 2px solid #e94560;
+        }
+
+        .objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .objectives li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        .objectives li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4ecca3;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .malware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .malware-card {
+            background: linear-gradient(145deg, #1a1a2e 0%, #0f3460 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .malware-card:hover {
+            border-color: #e94560;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(233, 69, 96, 0.2);
+        }
+
+        .malware-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .malware-card h4 {
+            color: #e94560;
+            margin-bottom: 12px;
+        }
+
+        .malware-card p {
+            color: #b8b8b8;
+            font-size: 0.95em;
+        }
+
+        .attack-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .attack-table th {
+            background: #e94560;
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .attack-table td {
+            padding: 16px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .attack-table tr:hover {
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .attack-diagram {
+            background: #0d1b2a;
+            border-radius: 10px;
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            margin: 25px 0;
+            border: 1px solid #30475e;
+            overflow-x: auto;
+        }
+
+        .attack-diagram pre {
+            color: #4ecca3;
+            font-size: 0.9em;
+            line-height: 1.6;
+            white-space: pre;
+        }
+
+        .social-eng-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-card {
+            background: rgba(15, 52, 96, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .social-card:hover {
+            border-color: #ffd460;
+            background: rgba(15, 52, 96, 0.8);
+        }
+
+        .social-card .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .social-card h5 {
+            color: #ffd460;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .social-card p {
+            color: #a8a8a8;
+            font-size: 0.9em;
+        }
+
+        .phishing-example {
+            background: linear-gradient(135deg, #2d1f1f 0%, #1a1a1a 100%);
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .phishing-example h5 {
+            color: #ff4444;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .email-mock {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #ccc;
+        }
+
+        .email-mock .from {
+            color: #ff6b6b;
+        }
+
+        .email-mock .subject {
+            color: #ffd43b;
+        }
+
+        .warning-signs {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 8px;
+        }
+
+        .warning-signs li {
+            color: #ff6b6b;
+            margin: 8px 0;
+        }
+
+        .security-section {
+            border-left-color: #4ecca3;
+        }
+
+        .security-section h2 {
+            color: #4ecca3;
+        }
+
+        .firewall-diagram {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a1a2e 100%);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 25px 0;
+            text-align: center;
+            border: 2px solid #4ecca3;
+        }
+
+        .firewall-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .flow-box {
+            background: rgba(78, 204, 163, 0.2);
+            border: 2px solid #4ecca3;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .flow-box.blocked {
+            background: rgba(255, 68, 68, 0.2);
+            border-color: #ff4444;
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: #4ecca3;
+        }
+
+        .encryption-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .encrypt-type {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #3498db;
+        }
+
+        .encrypt-type h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .encrypt-type pre {
+            background: #0d1b2a;
+            padding: 15px;
+            border-radius: 8px;
+            color: #4ecca3;
+            font-size: 0.85em;
+            margin-top: 15px;
+        }
+
+        .vpn-visual {
+            background: linear-gradient(135deg, #0d1b2a 0%, #16213e 100%);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 25px 0;
+            text-align: center;
+            border: 2px solid #9b59b6;
+        }
+
+        .tunnel {
+            background: linear-gradient(90deg, #9b59b6, #3498db);
+            border-radius: 50px;
+            padding: 25px 50px;
+            margin: 25px auto;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .tunnel::before {
+            content: "🔒 ENCRYPTED TUNNEL";
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .vpn-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .vpn-benefit {
+            background: rgba(155, 89, 182, 0.2);
+            border: 1px solid #9b59b6;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 0.95em;
+        }
+
+        .mfa-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .mfa-factor {
+            background: linear-gradient(145deg, #1a1a2e 0%, #0f3460 100%);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #f39c12;
+        }
+
+        .mfa-factor .number {
+            font-size: 2.5em;
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+
+        .mfa-factor h5 {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+
+        .mfa-factor .icon {
+            font-size: 2em;
+            margin: 15px 0;
+        }
+
+        .practices-section {
+            border-left-color: #f39c12;
+        }
+
+        .practices-section h2 {
+            color: #f39c12;
+        }
+
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .practice-card {
+            background: rgba(243, 156, 18, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(243, 156, 18, 0.3);
+        }
+
+        .practice-card h4 {
+            color: #f39c12;
+            margin-bottom: 15px;
+        }
+
+        .practice-card ul {
+            list-style: none;
+        }
+
+        .practice-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .practice-card li::before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+        }
+
+        .password-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .password-box {
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .password-box.weak {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+        }
+
+        .password-box.strong {
+            background: rgba(78, 204, 163, 0.1);
+            border: 2px solid #4ecca3;
+        }
+
+        .password-box h5 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .password-box.weak h5 {
+            color: #ff4444;
+        }
+
+        .password-box.strong h5 {
+            color: #4ecca3;
+        }
+
+        .password-box code {
+            display: block;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .key-terms {
+            border-left-color: #9b59b6;
+        }
+
+        .key-terms h2 {
+            color: #9b59b6;
+        }
+
+        .terms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+
+        .terms-table th {
+            background: #9b59b6;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .terms-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .terms-table tr:nth-child(even) {
+            background: rgba(155, 89, 182, 0.1);
+        }
+
+        .review-questions {
+            border-left-color: #3498db;
+        }
+
+        .review-questions h2 {
+            color: #3498db;
+        }
+
+        .question {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .question strong {
+            color: #3498db;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            margin-top: 50px;
+            border-top: 4px solid #e94560;
+        }
+
+        footer p {
+            color: #a8d8ea;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .mfa-section {
+                grid-template-columns: 1fr;
+            }
+
+            .password-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔐 Network Threats and Security Measures<br><span style="font-size: 0.7em; color: #a8d8ea;">تهديدات الشبكات وإجراءات الأمان</span></h1>
+        <p>Week 3 - Comprehensive Lecture on Cybersecurity Fundamentals<br><span style="color: #ffd460;">الأسبوع الثالث - محاضرة شاملة في أساسيات الأمن السيبراني</span></p>
+    </header>
+
+    <div class="container">
+        <!-- Learning Objectives -->
+        <section class="section objectives">
+            <h2>📚 Learning Objectives | أهداف التعلم</h2>
+            <ul>
+                <li>Identify common network threats and attacks</li>
+                <li>Understand security vulnerabilities and how they are exploited</li>
+                <li>Implement basic security measures to protect systems</li>
+                <li>Recognize social engineering attacks and prevention techniques</li>
+                <li>Apply best practices for personal and organizational security</li>
+            </ul>
+        </section>
+
+        <!-- Types of Network Threats -->
+        <section class="section">
+            <h2>🦠 1. Types of Network Threats | أنواع تهديدات الشبكات</h2>
+
+            <h3>1.1 Malware (Malicious Software) | البرمجيات الخبيثة</h3>
+            <p>Malware is any software intentionally designed to cause damage to a computer, server, client, or network. Here are the main types:<br><span style="color: #a8d8ea;">البرمجيات الخبيثة هي أي برنامج مصمم عمداً لإلحاق الضرر بالحاسوب أو الخادم أو الشبكة.</span></p>
+
+            <div class="malware-grid">
+                <div class="malware-card">
+                    <div class="icon">🦠</div>
+                    <h4>Virus | فيروس</h4>
+                    <p>A malicious program that attaches itself to legitimate programs and files. Requires user action to spread.<br><span style="color: #a8d8ea;">برنامج ضار يرتبط بالبرامج والملفات. يحتاج تفاعل المستخدم للانتشار.</span></p>
+                    <p><strong>Key Point:</strong> Cannot spread without user interaction.<br><span style="color: #ffd460;">لا ينتشر بدون تدخل المستخدم.</span></p>
+                </div>
+
+                <div class="malware-card">
+                    <div class="icon">🐛</div>
+                    <h4>Worm | دودة</h4>
+                    <p>Self-replicating malware that spreads through network connections without any user action.<br><span style="color: #a8d8ea;">برنامج ضار ينسخ نفسه وينتشر عبر الشبكة تلقائياً بدون تدخل.</span></p>
+                    <p><strong>Key Point:</strong> Spreads automatically across networks.<br><span style="color: #ffd460;">ينتشر تلقائياً عبر الشبكات.</span></p>
+                </div>
+
+                <div class="malware-card">
+                    <div class="icon">🎭</div>
+                    <h4>Trojan Horse | حصان طروادة</h4>
+                    <p>Disguises itself as legitimate software to trick users into downloading it. Opens backdoors for attackers.<br><span style="color: #a8d8ea;">يتنكر كبرنامج شرعي ويفتح أبواباً خلفية للمهاجمين.</span></p>
+                    <p><strong>Key Point:</strong> Appears harmless but is malicious.<br><span style="color: #ffd460;">يبدو آمناً لكنه ضار.</span></p>
+                </div>
+
+                <div class="malware-card">
+                    <div class="icon">💰</div>
+                    <h4>Ransomware | برنامج الفدية</h4>
+                    <p>Encrypts victim's files and demands payment for the decryption key. Examples: WannaCry, CryptoLocker.<br><span style="color: #a8d8ea;">يشفر ملفات الضحية ويطلب فدية مالية لفك التشفير.</span></p>
+                    <p><strong>Key Point:</strong> Holds your data hostage for money.<br><span style="color: #ffd460;">يحتجز بياناتك مقابل المال.</span></p>
+                </div>
+
+                <div class="malware-card">
+                    <div class="icon">👁️</div>
+                    <h4>Spyware | برنامج تجسس</h4>
+                    <p>Secretly monitors user activity and collects personal information. Includes keyloggers.<br><span style="color: #a8d8ea;">يراقب نشاط المستخدم سراً ويسرق المعلومات الشخصية.</span></p>
+                    <p><strong>Key Point:</strong> Operates silently in the background.<br><span style="color: #ffd460;">يعمل بصمت في الخلفية.</span></p>
+                </div>
+
+                <div class="malware-card">
+                    <div class="icon">📢</div>
+                    <h4>Adware | برنامج إعلاني</h4>
+                    <p>Displays unwanted advertisements and may track browsing habits.<br><span style="color: #a8d8ea;">يعرض إعلانات مزعجة وقد يتتبع عادات التصفح.</span></p>
+                    <p><strong>Key Point:</strong> Annoying and potentially privacy-invasive.<br><span style="color: #ffd460;">مزعج ويخترق الخصوصية.</span></p>
+                </div>
+            </div>
+
+            <h4>Virus vs Worm - Key Differences | الفرق بين الفيروس والدودة</h4>
+            <table class="attack-table">
+                <tr>
+                    <th>Characteristic</th>
+                    <th>Virus 🦠</th>
+                    <th>Worm 🐛</th>
+                </tr>
+                <tr>
+                    <td>Host File Required</td>
+                    <td>Yes - needs a host program</td>
+                    <td>No - standalone program</td>
+                </tr>
+                <tr>
+                    <td>User Action</td>
+                    <td>Required to spread</td>
+                    <td>Not required</td>
+                </tr>
+                <tr>
+                    <td>Spreading Method</td>
+                    <td>Attaches to files/programs</td>
+                    <td>Exploits network vulnerabilities</td>
+                </tr>
+                <tr>
+                    <td>Spread Speed</td>
+                    <td>Relatively slow</td>
+                    <td>Very fast</td>
+                </tr>
+                <tr>
+                    <td>Primary Target</td>
+                    <td>Local files</td>
+                    <td>Network resources</td>
+                </tr>
+            </table>
+
+            <h3>1.2 Network Attacks | هجمات الشبكة</h3>
+
+            <h4>DoS/DDoS Attack (Denial of Service) | هجوم حجب الخدمة</h4>
+            <div class="attack-diagram">
+                <pre>
+   NORMAL TRAFFIC                      DDoS ATTACK
+
+   User → Server ✅                    Bot1 ─┐
+   User → Server ✅                    Bot2 ─┼──→ Server ❌
+   User → Server ✅                    Bot3 ─┤
+                                       Bot4 ─┘
+   Server responds                     
+   normally                            Server overwhelmed
+                                       and crashes
+                </pre>
+            </div>
+
+            <table class="attack-table">
+                <tr>
+                    <th>Attack Type</th>
+                    <th>Description</th>
+                    <th>How It Works</th>
+                </tr>
+                <tr>
+                    <td><strong>DoS</strong></td>
+                    <td>Denial of Service</td>
+                    <td>Single source floods target with requests</td>
+                </tr>
+                <tr>
+                    <td><strong>DDoS</strong></td>
+                    <td>Distributed DoS</td>
+                    <td>Multiple sources (botnet) attack simultaneously</td>
+                </tr>
+                <tr>
+                    <td><strong>SYN Flood</strong></td>
+                    <td>TCP Handshake Exploit</td>
+                    <td>Exploits the TCP three-way handshake</td>
+                </tr>
+                <tr>
+                    <td><strong>Ping of Death</strong></td>
+                    <td>Oversized Packets</td>
+                    <td>Sends malformed or oversized ping packets</td>
+                </tr>
+            </table>
+
+            <h4>Man-in-the-Middle (MITM) Attack | هجوم الرجل في المنتصف</h4>
+            <div class="attack-diagram">
+                <pre>
+   NORMAL CONNECTION:
+   ┌──────────┐                                    ┌──────────┐
+   │   USER   │ ─────────────────────────────────→ │  SERVER  │
+   └──────────┘        Direct & Secure             └──────────┘
+
+
+   MITM ATTACK:
+   ┌──────────┐         ┌──────────┐              ┌──────────┐
+   │   USER   │ ──────→ │ ATTACKER │ ──────────→ │  SERVER  │
+   └──────────┘         └──────────┘              └──────────┘
+                              │
+                    Intercepts, reads,
+                    and modifies data
+                </pre>
+            </div>
+            <p>In a MITM attack, the attacker secretly intercepts and possibly alters communications between two parties who believe they are directly communicating with each other.<br><span style="color: #a8d8ea;">في هجوم MITM، يعترض المهاجم سراً الاتصالات بين طرفين يعتقدان أنهما يتواصلان مباشرة.</span></p>
+
+            <h4>SQL Injection | حقن SQL</h4>
+            <div class="attack-diagram">
+                <pre>
+   NORMAL LOGIN:
+   ┌─────────────────────────────────────────────────────────────────┐
+   │  Username: john                                                  │
+   │  Password: pass123                                               │
+   │                                                                  │
+   │  Query: SELECT * FROM users WHERE user='john' AND pass='pass123' │
+   │  Result: Returns user if credentials match ✅                    │
+   └─────────────────────────────────────────────────────────────────┘
+
+   SQL INJECTION ATTACK:
+   ┌─────────────────────────────────────────────────────────────────┐
+   │  Username: admin' OR '1'='1                                      │
+   │  Password: anything                                              │
+   │                                                                  │
+   │  Query: SELECT * FROM users WHERE user='admin' OR '1'='1'...     │
+   │  Result: Always TRUE - bypasses authentication! ❌               │
+   └─────────────────────────────────────────────────────────────────┘
+                </pre>
+            </div>
+
+            <h3>1.3 Social Engineering | الهندسة الاجتماعية</h3>
+            <p>Social engineering attacks manipulate people into giving up confidential information or performing actions that compromise security.<br><span style="color: #a8d8ea;">هجمات الهندسة الاجتماعية تتلاعب بالأشخاص للحصول على معلومات سرية أو تنفيذ إجراءات تُعرّض الأمان للخطر.</span></p>
+
+            <div class="social-eng-grid">
+                <div class="social-card">
+                    <div class="emoji">📧</div>
+                    <h5>Phishing | تصيد احتيالي</h5>
+                    <p>Fake emails pretending to be from legitimate sources to steal credentials<br><span style="color: #ffd460;">رسائل مزيفة لسرقة البيانات</span></p>
+                </div>
+                <div class="social-card">
+                    <div class="emoji">📞</div>
+                    <h5>Vishing | تصيد صوتي</h5>
+                    <p>Voice phishing - fraudulent phone calls to extract information<br><span style="color: #ffd460;">مكالمات هاتفية احتيالية</span></p>
+                </div>
+                <div class="social-card">
+                    <div class="emoji">💬</div>
+                    <h5>Smishing | تصيد نصي</h5>
+                    <p>SMS phishing - malicious text messages with fake links<br><span style="color: #ffd460;">رسائل نصية ضارة بروابط مزيفة</span></p>
+                </div>
+                <div class="social-card">
+                    <div class="emoji">🎯</div>
+                    <h5>Spear Phishing | تصيد موجه</h5>
+                    <p>Targeted phishing aimed at specific individuals or organizations<br><span style="color: #ffd460;">تصيد يستهدف أشخاص بعينهم</span></p>
+                </div>
+                <div class="social-card">
+                    <div class="emoji">🐋</div>
+                    <h5>Whaling | صيد الحيتان</h5>
+                    <p>Phishing attacks targeting high-level executives (CEOs, CFOs)<br><span style="color: #ffd460;">تصيد يستهدف كبار المديرين</span></p>
+                </div>
+                <div class="social-card">
+                    <div class="emoji">🍯</div>
+                    <h5>Baiting | الإغراء</h5>
+                    <p>Leaving infected USB drives or devices to be found and used<br><span style="color: #ffd460;">ترك أجهزة USB مصابة ليتم استخدامها</span></p>
+                </div>
+            </div>
+
+            <div class="phishing-example">
+                <h5>❌ Phishing Email Example</h5>
+                <div class="email-mock">
+                    <p><span class="from">From: support@amaz0n-security.com</span> ← Wrong domain (0 instead of o)</p>
+                    <p><span class="subject">Subject: URGENT: Your Account Has Been Suspended!</span></p>
+                    <br>
+                    <p>Dear Valued Customer,</p>
+                    <p>Your account has been suspended due to unusual activity.</p>
+                    <p>Click here immediately to verify: http://bit.ly/fake-link</p>
+                    <br>
+                    <p>[Verify Now] ← Malicious link</p>
+                </div>
+                <div class="warning-signs">
+                    <h5>⚠️ Warning Signs to Look For:</h5>
+                    <ul>
+                        <li>• Urgency and fear tactics ("URGENT", "Suspended")</li>
+                        <li>• Generic greeting ("Valued Customer" instead of your name)</li>
+                        <li>• Suspicious or shortened links</li>
+                        <li>• Spelling errors or unusual domain names</li>
+                        <li>• Requests for sensitive information</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Measures -->
+        <section class="section security-section">
+            <h2>🛡️ 2. Security Measures | إجراءات الأمان</h2>
+
+            <h3>2.1 Firewall | جدار الحماية</h3>
+            <p>A firewall is a network security device that monitors and controls incoming and outgoing network traffic based on predetermined security rules.<br><span style="color: #a8d8ea;">جدار الحماية هو جهاز أمان يراقب ويتحكم في حركة المرور الواردة والصادرة بناءً على قواعد أمان محددة.</span></p>
+
+            <div class="firewall-diagram">
+                <h4 style="color: #4ecca3; margin-bottom: 20px;">How a Firewall Works</h4>
+                <div class="firewall-flow">
+                    <div class="flow-box">
+                        <div style="font-size: 2em;">🌐</div>
+                        <div>INTERNET</div>
+                        <div style="font-size: 0.9em; color: #888;">All Traffic</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box" style="border-color: #e94560; background: rgba(233, 69, 96, 0.2);">
+                        <div style="font-size: 2em;">🧱</div>
+                        <div>FIREWALL</div>
+                        <div style="font-size: 0.8em; color: #888;">Rules Applied</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box">
+                        <div style="font-size: 2em;">🏢</div>
+                        <div>INTERNAL NETWORK</div>
+                        <div style="font-size: 0.9em; color: #888;">Allowed Traffic Only</div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="attack-table">
+                <tr>
+                    <th>Firewall Type</th>
+                    <th>Description</th>
+                    <th>Level of Protection</th>
+                </tr>
+                <tr>
+                    <td><strong>Packet Filter</strong></td>
+                    <td>Inspects packet headers (IP, port)</td>
+                    <td>Basic</td>
+                </tr>
+                <tr>
+                    <td><strong>Stateful Inspection</strong></td>
+                    <td>Tracks connection state and context</td>
+                    <td>Intermediate</td>
+                </tr>
+                <tr>
+                    <td><strong>Application Layer</strong></td>
+                    <td>Deep packet inspection, understands protocols</td>
+                    <td>Advanced</td>
+                </tr>
+                <tr>
+                    <td><strong>Next-Gen (NGFW)</strong></td>
+                    <td>AI-powered, integrated IPS, malware detection</td>
+                    <td>Comprehensive</td>
+                </tr>
+            </table>
+
+            <h3>2.2 Encryption | التشفير</h3>
+            <p>Encryption converts readable data (plaintext) into an unreadable format (ciphertext) to protect it from unauthorized access.<br><span style="color: #a8d8ea;">التشفير يحول البيانات المقروءة (النص العادي) إلى صيغة غير مقروءة (النص المشفر) لحمايتها من الوصول غير المصرح به.</span></p>
+
+            <div class="encryption-box">
+                <div class="encrypt-type">
+                    <h4>🔑 Symmetric Encryption | التشفير المتماثل</h4>
+                    <p>Uses the <strong>same key</strong> for both encryption and decryption. Fast but key distribution is challenging.<br><span style="color: #a8d8ea;">يستخدم <strong>نفس المفتاح</strong> للتشفير وفكه. سريع لكن توزيع المفتاح صعب.</span></p>
+                    <p><strong>Example:</strong> AES (Advanced Encryption Standard)</p>
+                    <pre>
+Same Key Used
+     │
+     ▼
+[Plaintext] → 🔐 → [Ciphertext] → 🔓 → [Plaintext]
+   Hello         Xk9#mL2           Hello
+                    </pre>
+                </div>
+                <div class="encrypt-type">
+                    <h4>🔐 Asymmetric Encryption | التشفير غير المتماثل</h4>
+                    <p>Uses a <strong>public key</strong> for encryption and a <strong>private key</strong> for decryption. More secure for key exchange.<br><span style="color: #a8d8ea;">يستخدم <strong>مفتاح عام</strong> للتشفير و<strong>مفتاح خاص</strong> لفكه. أكثر أماناً.</span></p>
+                    <p><strong>Example:</strong> RSA</p>
+                    <pre>
+Public Key → Encrypt
+Private Key → Decrypt
+
+[Plaintext] → 🔐(Public) → [Ciphertext]
+                               │
+[Plaintext] ← 🔓(Private) ←────┘
+                    </pre>
+                </div>
+            </div>
+
+            <h4>Common Encryption Protocols | بروتوكولات التشفير الشائعة</h4>
+            <table class="attack-table">
+                <tr>
+                    <th>Protocol</th>
+                    <th>Use Case</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><strong>SSL/TLS</strong></td>
+                    <td>HTTPS, Web Security</td>
+                    <td>Secures web communications (look for 🔒 in browser)</td>
+                </tr>
+                <tr>
+                    <td><strong>AES</strong></td>
+                    <td>Data Encryption</td>
+                    <td>128/256-bit symmetric encryption standard</td>
+                </tr>
+                <tr>
+                    <td><strong>RSA</strong></td>
+                    <td>Key Exchange</td>
+                    <td>Asymmetric encryption for secure key sharing</td>
+                </tr>
+                <tr>
+                    <td><strong>WPA3</strong></td>
+                    <td>Wi-Fi Security</td>
+                    <td>Latest wireless network security protocol</td>
+                </tr>
+                <tr>
+                    <td><strong>IPSec</strong></td>
+                    <td>VPN</td>
+                    <td>Network layer encryption for VPN tunnels</td>
+                </tr>
+            </table>
+
+            <h3>2.3 VPN (Virtual Private Network) | الشبكة الخاصة الافتراضية</h3>
+            <p>A VPN creates an encrypted tunnel between your device and a VPN server, protecting your data as it travels across the internet.<br><span style="color: #a8d8ea;">الشبكة الخاصة الافتراضية تنشئ نفقاً مشفراً بين جهازك وخادم VPN، لحماية بياناتك أثناء انتقالها عبر الإنترنت.</span></p>
+
+            <div class="vpn-visual">
+                <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <div style="font-size: 3em;">💻</div>
+                        <div>Your Device</div>
+                    </div>
+                    <div style="flex-grow: 1; max-width: 400px;">
+                        <div class="tunnel"></div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3em;">🏢</div>
+                        <div>VPN Server</div>
+                    </div>
+                </div>
+                <p style="color: #888; margin-bottom: 20px;">All your internet traffic passes through this secure, encrypted tunnel</p>
+                
+                <div class="vpn-benefits">
+                    <span class="vpn-benefit">🔒 Encrypts all traffic</span>
+                    <span class="vpn-benefit">👻 Hides IP address</span>
+                    <span class="vpn-benefit">🌍 Bypasses geo-restrictions</span>
+                    <span class="vpn-benefit">🔐 Secure remote access</span>
+                    <span class="vpn-benefit">📡 Protects on public Wi-Fi</span>
+                </div>
+            </div>
+
+            <h3>2.4 IDS/IPS (Intrusion Detection/Prevention Systems) | أنظمة كشف/منع التسلل</h3>
+            <table class="attack-table">
+                <tr>
+                    <th>System</th>
+                    <th>Function</th>
+                    <th>Response</th>
+                </tr>
+                <tr>
+                    <td><strong>IDS</strong> (Intrusion Detection System)</td>
+                    <td>Monitors network traffic for suspicious activity</td>
+                    <td>Passive - Alerts administrators but doesn't block</td>
+                </tr>
+                <tr>
+                    <td><strong>IPS</strong> (Intrusion Prevention System)</td>
+                    <td>Monitors AND takes action against threats</td>
+                    <td>Active - Can drop malicious packets automatically</td>
+                </tr>
+            </table>
+
+            <h3>2.5 Multi-Factor Authentication (MFA) | المصادقة متعددة العوامل</h3>
+            <p>MFA requires users to provide two or more verification factors to gain access, significantly improving security.<br><span style="color: #a8d8ea;">المصادقة متعددة العوامل تتطلب من المستخدمين تقديم عاملين أو أكثر للتحقق من الهوية، مما يحسّن الأمان بشكل كبير.</span></p>
+
+            <div class="mfa-section">
+                <div class="mfa-factor">
+                    <div class="number">1</div>
+                    <h5>Something You KNOW | شيء تعرفه</h5>
+                    <div class="icon">🔑</div>
+                    <p>Password, PIN, Security Questions<br><span style="color: #a8d8ea;">كلمة المرور، الرقم السري، أسئلة الأمان</span></p>
+                </div>
+                <div class="mfa-factor">
+                    <div class="number">2</div>
+                    <h5>Something You HAVE | شيء تملكه</h5>
+                    <div class="icon">📱</div>
+                    <p>Phone, Smart Card, Security Token<br><span style="color: #a8d8ea;">الهاتف، بطاقة ذكية، رمز أمان</span></p>
+                </div>
+                <div class="mfa-factor">
+                    <div class="number">3</div>
+                    <h5>Something You ARE | شيء أنت عليه</h5>
+                    <div class="icon">👆</div>
+                    <p>Fingerprint, Face ID, Retina Scan<br><span style="color: #a8d8ea;">بصمة الإصبع، بصمة الوجه، مسح العين</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="section practices-section">
+            <h2>✅ 3. Best Security Practices | أفضل ممارسات الأمان</h2>
+
+            <div class="practices-grid">
+                <div class="practice-card">
+                    <h4>👤 For Individuals | للأفراد</h4>
+                    <ul>
+                        <li>Use strong, unique passwords (12+ characters) - استخدم كلمات مرور قوية ومميزة</li>
+                        <li>Enable two-factor authentication (2FA) - فعّل المصادقة الثنائية</li>
+                        <li>Keep software and OS updated - حدّث البرامج ونظام التشغيل بانتظام</li>
+                        <li>Be suspicious of unexpected emails/links - كن حذراً من الرسائل والروابط المشبوهة</li>
+                        <li>Use a VPN on public Wi-Fi - استخدم VPN على الشبكات العامة</li>
+                        <li>Regularly backup important data - اعمل نسخ احتياطية منتظمة</li>
+                        <li>Install reputable antivirus software - ثبّت برنامج مكافحة فيروسات موثوق</li>
+                    </ul>
+                </div>
+                <div class="practice-card">
+                    <h4>🏢 For Organizations | للمؤسسات</h4>
+                    <ul>
+                        <li>Implement written security policies - ضع سياسات أمنية مكتوبة</li>
+                        <li>Conduct regular employee security training - درّب الموظفين على الأمان بانتظام</li>
+                        <li>Apply principle of least privilege - طبّق مبدأ أقل صلاحيات</li>
+                        <li>Perform regular security audits - أجر تدقيقاً أمنياً دورياً</li>
+                        <li>Have an incident response plan - ضع خطة استجابة للحوادث</li>
+                        <li>Conduct penetration testing - أجر اختبارات الاختراق</li>
+                        <li>Maintain network segmentation - حافظ على تقسيم الشبكة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>3.1 Password Security | أمان كلمات المرور</h3>
+
+            <div class="password-comparison">
+                <div class="password-box weak">
+                    <h5>❌ Weak Passwords | كلمات مرور ضعيفة</h5>
+                    <code>password123</code>
+                    <code>123456789</code>
+                    <code>qwerty</code>
+                    <code>john1990</code>
+                    <code>letmein</code>
+                </div>
+                <div class="password-box strong">
+                    <h5>✅ Strong Passwords | كلمات مرور قوية</h5>
+                    <code>Kj#9xL$2mNp@4vQz</code>
+                    <code>MyD0g*Ate!5Bones</code>
+                    <code>Tr0ub4dor&3Sunset</code>
+                    <code>Coffee@8am#Makes!Happy</code>
+                    <code>2Fast2Furious#Movie!</code>
+                </div>
+            </div>
+
+            <h4>Password Creation Tips | نصائح إنشاء كلمة المرور</h4>
+            <ul style="margin-left: 20px; margin-top: 15px;">
+                <li style="margin: 10px 0;"><strong>Length | الطول:</strong> Minimum 12 characters (longer is better) - أقل 12 حرف (الأطول أفضل)</li>
+                <li style="margin: 10px 0;"><strong>Complexity | التعقيد:</strong> Mix uppercase, lowercase, numbers, and symbols - امزج الأحرف والأرقام والرموز</li>
+                <li style="margin: 10px 0;"><strong>Uniqueness | التفرد:</strong> Use different password for each account - استخدم كلمة مختلفة لكل حساب</li>
+                <li style="margin: 10px 0;"><strong>No Personal Info | بدون معلومات شخصية:</strong> Avoid names, birthdays - تجنب الأسماء وتواريخ الميلاد</li>
+                <li style="margin: 10px 0;"><strong>Use Passphrases | استخدم عبارات:</strong> Create memorable phrases like "Coffee@8am#Makes!Happy"</li>
+                <li style="margin: 10px 0;"><strong>Password Manager | مدير كلمات المرور:</strong> Consider using one to generate and store passwords - استخدمه لتوليد وحفظ الكلمات</li>
+            </ul>
+        </section>
+
+        <!-- Key Terms -->
+        <section class="section key-terms">
+            <h2>📖 4. Key Terms & Definitions | المصطلحات والتعريفات الرئيسية</h2>
+
+            <table class="terms-table">
+                <tr>
+                    <th>Term | المصطلح</th>
+                    <th>Definition | التعريف</th>
+                </tr>
+                <tr>
+                    <td><strong>Malware</strong> | برمجيات خبيثة</td>
+                    <td>Malicious software designed to damage or gain unauthorized access to systems<br><span style="color: #a8d8ea;">برامج ضارة مصممة لإلحاق الضرر أو الوصول غير المصرح للأنظمة</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Phishing</strong> | تصيد احتيالي</td>
+                    <td>Fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity<br><span style="color: #a8d8ea;">محاولة احتيالية للحصول على معلومات حساسة بالتنكر كجهة موثوقة</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Firewall</strong> | جدار الحماية</td>
+                    <td>Network security system that monitors and controls traffic based on security rules<br><span style="color: #a8d8ea;">نظام أمان يراقب ويتحكم في حركة المرور بناء على قواعد الأمان</span></td>
+                </tr>
+                <tr>
+                    <td><strong>VPN</strong> | شبكة خاصة افتراضية</td>
+                    <td>Virtual Private Network - creates an encrypted tunnel for secure communication<br><span style="color: #a8d8ea;">تنشئ نفقاً مشفراً للاتصال الآمن</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Encryption</strong> | التشفير</td>
+                    <td>Process of converting data into a coded format to prevent unauthorized access<br><span style="color: #a8d8ea;">عملية تحويل البيانات إلى صيغة مشفرة لمنع الوصول غير المصرح</span></td>
+                </tr>
+                <tr>
+                    <td><strong>DoS/DDoS</strong> | هجوم حجب الخدمة</td>
+                    <td>Attack that floods a system with traffic to make it unavailable<br><span style="color: #a8d8ea;">هجوم يغمر النظام بالطلبات لجعله غير متاح</span></td>
+                </tr>
+                <tr>
+                    <td><strong>IDS/IPS</strong> | أنظمة كشف/منع التسلل</td>
+                    <td>Systems that detect (IDS) or prevent (IPS) security threats<br><span style="color: #a8d8ea;">أنظمة تكشف (IDS) أو تمنع (IPS) التهديدات الأمنية</span></td>
+                </tr>
+                <tr>
+                    <td><strong>2FA/MFA</strong> | المصادقة المتعددة</td>
+                    <td>Authentication requiring two or more verification factors<br><span style="color: #a8d8ea;">مصادقة تتطلب عاملين أو أكثر للتحقق</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Ransomware</strong> | برنامج الفدية</td>
+                    <td>Malware that encrypts files and demands payment for decryption<br><span style="color: #a8d8ea;">برنامج يشفر الملفات ويطلب فدية لفكها</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Social Engineering</strong> | الهندسة الاجتماعية</td>
+                    <td>Psychological manipulation to trick people into security mistakes<br><span style="color: #a8d8ea;">تلاعب نفسي لخداع الناس لارتكاب أخطاء أمنية</span></td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Review Questions -->
+        <section class="section review-questions">
+            <h2>❓ 5. Review Questions | أسئلة المراجعة</h2>
+
+            <div class="question">
+                <strong>Q1 | سؤال 1:</strong> What is the difference between a virus and a worm?<br><span style="color: #a8d8ea;">ما الفرق بين الفيروس والدودة؟</span>
+            </div>
+            <div class="question">
+                <strong>Q2 | سؤال 2:</strong> Explain how a phishing attack works and list three warning signs.<br><span style="color: #a8d8ea;">اشرح كيف يعمل هجوم التصيد واذكر ثلاث علامات تحذيرية.</span>
+            </div>
+            <div class="question">
+                <strong>Q3 | سؤال 3:</strong> What is the purpose of a firewall? Name two types of firewalls.<br><span style="color: #a8d8ea;">ما هو الغرض من جدار الحماية؟ اذكر نوعين منه.</span>
+            </div>
+            <div class="question">
+                <strong>Q4 | سؤال 4:</strong> List three types of social engineering attacks and explain one in detail.<br><span style="color: #a8d8ea;">اذكر ثلاثة أنواع من هجمات الهندسة الاجتماعية واشرح واحداً بالتفصيل.</span>
+            </div>
+            <div class="question">
+                <strong>Q5 | سؤال 5:</strong> What is multi-factor authentication? Give an example of each factor.<br><span style="color: #a8d8ea;">ما هي المصادقة متعددة العوامل؟ أعط مثالاً لكل عامل.</span>
+            </div>
+            <div class="question">
+                <strong>Q6 | سؤال 6:</strong> Explain the difference between symmetric and asymmetric encryption.<br><span style="color: #a8d8ea;">اشرح الفرق بين التشفير المتماثل وغير المتماثل.</span>
+            </div>
+            <div class="question">
+                <strong>Q7 | سؤال 7:</strong> What is a VPN and why would you use one on public Wi-Fi?<br><span style="color: #a8d8ea;">ما هي الشبكة الخاصة الافتراضية ولماذا تستخدمها على Wi-Fi العام؟</span>
+            </div>
+            <div class="question">
+                <strong>Q8 | سؤال 8:</strong> What is the difference between IDS and IPS?<br><span style="color: #a8d8ea;">ما الفرق بين نظام كشف التسلل ونظام منع التسلل؟</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>📚 Week 3: Network Threats and Security Measures</p>
+        <p style="margin-top: 10px; color: #666;">Next Week: E-Commerce and Electronic Banking Services</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,429 @@
+Start-Process "C:\Users\HP EliteBook\Desktop\2nd-pr\Weekly_Schedule.html"<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الجدول الأسبوعي - قسم الذكاء الاصطناعي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 1.5em;
+            margin-bottom: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header h2 {
+            font-size: 1.1em;
+            font-weight: normal;
+            opacity: 0.95;
+            margin-bottom: 2px;
+        }
+        
+        .header h3 {
+            font-size: 0.9em;
+            font-weight: normal;
+            opacity: 0.85;
+            font-style: italic;
+        }
+        
+        .header .stage {
+            margin-top: 8px;
+            padding: 5px 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.85em;
+        }
+        
+        .content {
+            padding: 15px;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .schedule-table th {
+            background: linear-gradient(135deg, #2E75B6 0%, #1a4a7a 100%);
+            color: white;
+            padding: 8px 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        
+        .schedule-table td {
+            padding: 0;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        
+        .day-cell {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.95em;
+            text-align: center;
+            padding: 10px 8px;
+            writing-mode: horizontal-tb;
+            min-width: 70px;
+        }
+        
+        .time-slot {
+            background: #f8f9fa;
+            padding: 6px;
+            border-bottom: 1px solid #e0e0e0;
+            min-height: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .time-slot:hover {
+            background: #e8f4fd;
+        }
+        
+        .time-slot:last-child {
+            border-bottom: none;
+        }
+        
+        .time {
+            font-size: 0.75em;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .time::before {
+            content: '🕐';
+            font-size: 0.9em;
+        }
+        
+        .subject {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(79, 172, 254, 0.3);
+        }
+        
+        .subject.prolog {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .subject.discrete {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+        }
+        
+        .subject.labs {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #1a1a2e;
+        }
+        
+        .subject.computer-org {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #1a1a2e;
+        }
+        
+        .subject.structured {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #1a1a2e;
+        }
+        
+        .subject.knowledge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .subject-name-ar {
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-bottom: 2px;
+        }
+        
+        .subject-name-en {
+            font-size: 0.7em;
+            opacity: 0.9;
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+        
+        .instructor {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.7em;
+            padding: 2px 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 15px;
+        }
+        
+        .instructor::before {
+            content: '👨‍🏫';
+            font-size: 0.9em;
+        }
+        
+        .empty-slot {
+            background: #f5f5f5;
+            height: 100%;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-style: italic;
+            font-size: 0.8em;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.75em;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75em;
+        }
+        
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 5px;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .subject {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 10px;
+            }
+            .schedule-table th, .schedule-table td {
+                padding: 5px;
+            }
+            .subject {
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>📅 الجدول الأكاديمي الأسبوعي</h1>
+                <h2>قسم الذكاء الاصطناعي - Department of Artificial Intelligence</h2>
+                <div class="stage">المرحلة الأولى | الفصل الثاني | 2025/2026</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th style="width: 100px;">اليوم</th>
+                        <th>المحاضرات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- السبت -->
+                    <tr>
+                        <td class="day-cell">السبت</td>
+                        <td style="padding: 0;">
+                            <div class="time-slot">
+                                <div class="time">08:30 ــــ 10:00</div>
+                                <div class="subject prolog">
+                                    <div class="subject-name-ar">لغة برولوك</div>
+                                    <div class="subject-name-en">Prolog Language</div>
+                                    <span class="instructor">د. عمار</span>
+                                </div>
+                            </div>
+                            <div class="time-slot">
+                                <div class="time">10:00 ــــ 11:00</div>
+                                <div class="subject prolog">
+                                    <div class="subject-name-ar">لغة برولوك</div>
+                                    <div class="subject-name-en">Prolog Language</div>
+                                    <span class="instructor">د. عمار</span>
+                                </div>
+                            </div>
+                            <div class="time-slot">
+                                <div class="time">11:00 ــــ 12:30</div>
+                                <div class="subject discrete">
+                                    <div class="subject-name-ar">الهياكل المتقطعة</div>
+                                    <div class="subject-name-en">Discrete Structures</div>
+                                    <span class="instructor">د. زهراء</span>
+                                </div>
+                            </div>
+                            <div class="time-slot">
+                                <div class="time">12:30 ــــ 02:00</div>
+                                <div class="subject labs">
+                                    <div class="subject-name-ar">المعامل</div>
+                                    <div class="subject-name-en">Labs</div>
+                                    <span class="instructor">د. زهراء</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- الأحد -->
+                    <tr>
+                        <td class="day-cell">الأحد</td>
+                        <td style="padding: 0;">
+                            <div class="time-slot">
+                                <div class="time">08:30 ــــ 10:00</div>
+                                <div class="subject computer-org">
+                                    <div class="subject-name-ar">تركيب الحاسوب والتصميم المنطقي</div>
+                                    <div class="subject-name-en">Computer Organization & Logic Design</div>
+                                    <span class="instructor">م.م زيد</span>
+                                </div>
+                            </div>
+                            <div class="time-slot">
+                                <div class="time">10:00 ــــ 11:30</div>
+                                <div class="subject structured">
+                                    <div class="subject-name-ar">البرمجة المهيكلة</div>
+                                    <div class="subject-name-en">Structured Programming</div>
+                                    <span class="instructor">د. حسام</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- الاثنين -->
+                    <tr>
+                        <td class="day-cell">الاثنين</td>
+                        <td style="padding: 0;">
+                            <div class="time-slot">
+                                <div class="time">08:30 ــــ 10:00</div>
+                                <div class="subject knowledge">
+                                    <div class="subject-name-ar">طرق تمثيل المعرفة</div>
+                                    <div class="subject-name-en">Knowledge Representation Methods</div>
+                                    <span class="instructor">د. عمار</span>
+                                </div>
+                            </div>
+                            <div class="time-slot">
+                                <div class="time">10:00 ــــ 12:00</div>
+                                <div class="subject structured">
+                                    <div class="subject-name-ar">البرمجة المهيكلة</div>
+                                    <div class="subject-name-en">Structured Programming</div>
+                                    <span class="instructor">د. حسام</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <span>برولوك</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <span>هياكل متقطعة</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                    <span>معامل</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <span>تركيب حاسوب</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                    <span>برمجة مهيكلة</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <span>تمثيل المعرفة</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🏛️ قسم الذكاء الاصطناعي | العام الدراسي 2025/2026 - الفصل الثاني</p>
+        </div>
+    </div>
+</body>
+</html>
